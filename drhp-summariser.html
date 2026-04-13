@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRHP Summariser — AI IPO Prospectus Analyser | ipo4u.com</title>
+  <meta name="description" content="Upload any IPO DRHP or RHP (Draft Red Herring Prospectus) and get an instant AI-powered plain-language summary. Free tool for retail investors to understand complex IPO documents." />
+  <meta name="keywords" content="DRHP summariser, IPO prospectus analyser, DRHP analysis tool, Red Herring Prospectus summary, IPO document analyser, DRHP PDF reader India" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ipo4u.com/drhp-summariser.html" />
+  <meta property="og:title" content="Free DRHP Summariser — AI IPO Prospectus Analysis Tool" />
+  <meta property="og:description" content="Upload any IPO DRHP PDF and get a plain-language AI summary in seconds. Free for all retail investors." />
+  <meta property="og:url" content="https://ipo4u.com/drhp-summariser.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DRHP Summariser — AI IPO Prospectus Analyser",
+    "url": "https://ipo4u.com/drhp-summariser.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "description": "AI-powered tool to summarise IPO DRHP and RHP documents in plain language",
+    "publisher": { "@type": "Organization", "name": "ipo4u.com" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .tool-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 72px; }
+    .upload-zone {
+      border: 2px dashed var(--border); border-radius: 16px;
+      padding: 56px 24px; text-align: center; cursor: pointer;
+      transition: all 0.2s; background: var(--surface);
+    }
+    .upload-zone:hover, .upload-zone.drag-over { border-color: var(--gold); background: var(--gold)08; }
+    .upload-zone input[type="file"] { display: none; }
+    .upload-icon { font-size: 48px; margin-bottom: 16px; }
+    .tab-pill { padding: 9px 20px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; }
+    .tab-pill.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 16px; }
+    .section-card__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .metric-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 13px; margin: 4px; }
+    .risk-badge { display: inline-block; padding: 3px 12px; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+    .prose-result p { color: var(--muted); line-height: 1.85; margin-bottom: 14px; font-size: 15px; }
+    .bullet-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+    .bullet-item span:first-child { flex-shrink: 0; margin-top: 2px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+    .fade-up { animation: fadeUp 0.5s ease; }
+    .progress-ring { animation: spin 1.2s linear infinite; }
+    .char-counter { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: right; margin-top: 4px; }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="tool-wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>›</span><span style="color:var(--gold)">DRHP Summariser</span>
+  </nav>
+
+  <!-- Hero -->
+  <div style="text-align:center;margin-bottom:36px">
+    <div style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--gold);background:#d4a84312;border:1px solid var(--gold-dim);padding:4px 14px;border-radius:20px;margin-bottom:16px">📄 AI Document Analysis · Free</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(28px,5vw,46px);font-weight:900;margin-bottom:12px">DRHP <span style="color:var(--gold)">Summariser</span></h1>
+    <p style="color:var(--muted);font-size:16px;max-width:520px;margin:0 auto">Upload any IPO DRHP or RHP PDF — or paste text — and get a plain-language AI summary with risk flags, financials, and our verdict. No legalese.</p>
+  </div>
+
+  <!-- Ad top -->
+  <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">Advertisement · 728×90</div>
+
+  <!-- Mode selector -->
+  <div style="display:flex;gap:10px;justify-content:center;margin:32px 0 28px;flex-wrap:wrap">
+    <button class="tab-pill active" id="tab-pdf" onclick="switchTab('pdf')">📄 Upload PDF</button>
+    <button class="tab-pill" id="tab-text" onclick="switchTab('text')">📝 Paste Text</button>
+    <button class="tab-pill" id="tab-name" onclick="switchTab('name')">🔍 Company Name</button>
+  </div>
+
+  <!-- PDF Upload -->
+  <div id="panel-pdf">
+    <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="handleDrag(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+      <input type="file" id="fileInput" accept=".pdf" onchange="handleFile(event)" />
+      <div class="upload-icon">📋</div>
+      <div style="font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:8px">Drop your DRHP PDF here</div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px">or click to browse · PDF files up to 10MB</p>
+      <span class="btn btn--outline" style="font-size:12px;padding:10px 22px">Choose File</span>
+    </div>
+    <div id="fileInfo" style="display:none;margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;display:none;align-items:center;gap:14px">
+      <div style="font-size:32px">📄</div>
+      <div style="flex:1">
+        <div id="fileName" style="font-weight:600;color:var(--text)"></div>
+        <div id="fileSize" style="font-size:12px;color:var(--muted);font-family:var(--font-mono);margin-top:2px"></div>
+      </div>
+      <button onclick="clearFile()" style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:12px">Remove</button>
+    </div>
+  </div>
+
+  <!-- Text Paste -->
+  <div id="panel-text" style="display:none">
+    <div style="margin-bottom:8px">
+      <label style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase">PASTE DRHP / PROSPECTUS TEXT</label>
+    </div>
+    <textarea id="pastedText" class="form-textarea" rows="12" placeholder="Paste any section of the DRHP here — Objects of Issue, Risk Factors, Financial Highlights, About the Company, etc.
+
+Tip: Copy from the official SEBI EDGAR portal or NSE/BSE listing documents." oninput="updateCharCount()" style="font-size:14px;min-height:280px"></textarea>
+    <div class="char-counter"><span id="charCount">0</span> characters · Recommended: 500–8000</div>
+  </div>
+
+  <!-- Company Name only -->
+  <div id="panel-name" style="display:none">
+    <div class="card" style="padding:28px">
+      <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px">Don't have the DRHP? Enter the company name and our AI will generate a comprehensive analysis based on publicly available information about the company and its IPO plans.</p>
+      <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Company / IPO Name</label>
+      <input id="companyName" class="form-input" type="text" placeholder="e.g. Zepto, PhonePe, HDFC Ergo, Reliance Jio..." style="font-size:15px;margin-bottom:16px" />
+      <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Focus Area <span style="color:var(--border)">(optional)</span></label>
+      <select id="focusArea" class="form-input" style="font-size:14px">
+        <option value="full">Full Analysis</option>
+        <option value="risk">Risk Factors Deep Dive</option>
+        <option value="financials">Financial Summary</option>
+        <option value="objects">Objects of Issue (use of funds)</option>
+        <option value="promoters">Promoter Background</option>
+        <option value="competitors">Competitive Landscape</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Analyse Button -->
+  <button id="analyseBtn" onclick="runAnalysis()" style="width:100%;margin-top:20px;padding:15px;background:var(--gold);color:#000;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:var(--font-mono);letter-spacing:2px;cursor:pointer;transition:all 0.2s;text-transform:uppercase">
+    📄 SUMMARISE DRHP WITH AI
+  </button>
+  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:8px">Analysis takes 15–30 seconds · 100% free · No signup</p>
+
+  <!-- Loading -->
+  <div id="loadingArea" style="display:none;text-align:center;padding:56px 0">
+    <svg width="52" height="52" viewBox="0 0 52 52" style="margin:0 auto 20px">
+      <circle cx="26" cy="26" r="22" fill="none" stroke="var(--border)" stroke-width="4"/>
+      <circle cx="26" cy="26" r="22" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="60 80" stroke-linecap="round" class="progress-ring"/>
+    </svg>
+    <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:2px;color:var(--muted)">READING PROSPECTUS...</div>
+    <div id="loadingStatus" style="font-size:13px;color:var(--muted);margin-top:8px">Extracting key information</div>
+  </div>
+
+  <!-- Result -->
+  <div id="resultArea" style="display:none;margin-top:32px" class="fade-up"></div>
+
+  <!-- Ad mid -->
+  <div style="display:flex;justify-content:center;margin:40px 0">
+    <div class="ad-slot ad-slot--rect" aria-label="Advertisement">Advertisement · 300×250</div>
+  </div>
+
+  <!-- What is DRHP -->
+  <article style="margin-top:8px">
+    <h2 style="font-family:var(--font-display);font-size:28px;margin-bottom:20px">What is a DRHP and Why Does It Matter?</h2>
+    <div class="grid-2" style="gap:32px">
+      <div>
+        <p style="color:var(--muted);line-height:1.9;margin-bottom:16px">A <strong style="color:var(--text)">Draft Red Herring Prospectus (DRHP)</strong> is the most important document in any IPO. Filed with SEBI before the IPO opens, it contains everything an investor needs to evaluate the company — its business model, financials, risks, management, and how it plans to use the IPO proceeds.</p>
+        <p style="color:var(--muted);line-height:1.9">The problem? A typical DRHP runs 400–800 pages of dense legal and financial language. Most retail investors never read it — and that's a mistake that can cost money. Our AI summariser extracts what matters in seconds.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:20px;margin-bottom:14px">Key DRHP Sections to Watch</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="metric-pill" style="border-radius:8px;padding:10px 14px;display:block">
+            <strong style="color:var(--gold)">Objects of Issue</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">Where is the IPO money going? Fresh issue vs OFS?</div>
+          </div>
+          <div class="metric-pill" style="border-radius:8px;padding:10px 14px;display:block">
+            <strong style="color:var(--gold)">Risk Factors</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">Often 50+ pages — what could go wrong?</div>
+          </div>
+          <div class="metric-pill" style="border-radius:8px;padding:10px 14px;display:block">
+            <strong style="color:var(--gold)">Financial Statements</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">Revenue, profit, debt — 3 years of audited data</div>
+          </div>
+          <div class="metric-pill" style="border-radius:8px;padding:10px 14px;display:block">
+            <strong style="color:var(--gold)">Promoter Background</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">Any criminal cases or pledge of shares?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- FAQ -->
+  <section style="margin-top:48px" aria-labelledby="drhp-faq">
+    <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:24px" id="drhp-faq">DRHP Analysis — FAQs</h2>
+    <div class="faq__item">
+      <div class="faq__q">Where can I download the DRHP for any IPO?</div>
+      <div class="faq__a">DRHPs are publicly available on the SEBI EDGAR portal (sebi.gov.in), NSE and BSE websites, and often on the company's own investor relations page. Search for "[Company Name] DRHP SEBI" to find the official document. You can then upload it directly to our summariser.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">What is the difference between DRHP and RHP?</div>
+      <div class="faq__a">The DRHP (Draft Red Herring Prospectus) is filed with SEBI first and may not have the final price band. The RHP (Red Herring Prospectus) is the final version filed after SEBI approval and includes the official price band, open/close dates, and final offer details. Both can be uploaded to our summariser.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">Is my uploaded PDF stored or shared?</div>
+      <div class="faq__a">No. Your uploaded PDF is processed entirely in your browser and sent directly to the AI for analysis. We do not store, log, or share your uploaded documents. Once you close the page, the data is gone. You can verify this by checking our Privacy Policy.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">What is an OFS vs Fresh Issue in an IPO?</div>
+      <div class="faq__a">A Fresh Issue means the company is issuing new shares and the money raised goes to the company for business use (expansion, debt repayment, etc.). An OFS (Offer for Sale) means existing shareholders (promoters, early investors) are selling their stake — the money goes to them, not the company. A high OFS component is often viewed negatively as it signals promoter exit rather than business investment.</div>
+    </div>
+  </section>
+
+  <div class="ad-slot ad-slot--banner" style="margin-top:40px" aria-label="Advertisement">Advertisement · 728×90</div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('site-header').innerHTML = renderNav('drhp-summariser.html');
+document.getElementById('site-footer').innerHTML = renderFooter();
+
+let currentTab = 'pdf';
+let uploadedPdfBase64 = null;
+
+function switchTab(tab) {
+  currentTab = tab;
+  ['pdf','text','name'].forEach(t => {
+    document.getElementById(`panel-${t}`).style.display = t === tab ? 'block' : 'none';
+    document.getElementById(`tab-${t}`).className = t === tab ? 'tab-pill active' : 'tab-pill';
+  });
+}
+
+function handleDrag(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
+function handleDragLeave(e) { document.getElementById('dropZone').classList.remove('drag-over'); }
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type === 'application/pdf') processFile(file);
+}
+function handleFile(e) { const file = e.target.files[0]; if (file) processFile(file); }
+
+function processFile(file) {
+  const info = document.getElementById('fileInfo');
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('fileSize').textContent = (file.size / 1024).toFixed(0) + ' KB';
+  info.style.display = 'flex';
+
+  const reader = new FileReader();
+  reader.onload = (e) => { uploadedPdfBase64 = e.target.result.split(',')[1]; };
+  reader.readAsDataURL(file);
+}
+
+function clearFile() {
+  uploadedPdfBase64 = null;
+  document.getElementById('fileInput').value = '';
+  document.getElementById('fileInfo').style.display = 'none';
+}
+
+function updateCharCount() {
+  const len = document.getElementById('pastedText').value.length;
+  document.getElementById('charCount').textContent = len.toLocaleString();
+}
+
+const loadingMessages = ['Extracting key information...','Identifying risk factors...','Analysing financials...','Evaluating promoter background...','Assessing valuation...','Generating plain-language summary...'];
+let loadingIdx = 0, loadingTimer = null;
+
+function startLoadingAnim() {
+  loadingIdx = 0;
+  loadingTimer = setInterval(() => {
+    document.getElementById('loadingStatus').textContent = loadingMessages[loadingIdx % loadingMessages.length];
+    loadingIdx++;
+  }, 2500);
+}
+
+async function runAnalysis() {
+  const btn = document.getElementById('analyseBtn');
+  const loading = document.getElementById('loadingArea');
+  const result = document.getElementById('resultArea');
+
+  let messages = [];
+  let promptText = '';
+
+  if (currentTab === 'pdf') {
+    if (!uploadedPdfBase64) { alert('Please upload a DRHP PDF first.'); return; }
+    messages = [{
+      role: 'user',
+      content: [
+        { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: uploadedPdfBase64 } },
+        { type: 'text', text: buildPrompt('the uploaded DRHP/prospectus document') }
+      ]
+    }];
+  } else if (currentTab === 'text') {
+    const text = document.getElementById('pastedText').value.trim();
+    if (!text) { alert('Please paste some DRHP text first.'); return; }
+    messages = [{ role: 'user', content: buildPrompt(`the following DRHP excerpt:\n\n${text}`) }];
+  } else {
+    const name = document.getElementById('companyName').value.trim();
+    const focus = document.getElementById('focusArea').value;
+    if (!name) { alert('Please enter a company or IPO name.'); return; }
+    messages = [{ role: 'user', content: buildPrompt(`the IPO of "${name}"`, focus) }];
+  }
+
+  btn.disabled = true;
+  loading.style.display = 'block';
+  result.style.display = 'none';
+  startLoadingAnim();
+
+  try {
+    const res = await fetch('/api/analyse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const msg = data?.error || 'API error';
+      throw new Error(msg.includes('ANTHROPIC_API_KEY') ? 'API key not configured. See setup guide.' : msg);
+    }
+    const text = (data.content || []).map(b => b.text || '').join('');
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    const r = jsonMatch ? JSON.parse(jsonMatch[0]) : null;
+    if (!r) throw new Error('parse');
+    clearInterval(loadingTimer);
+    loading.style.display = 'none';
+    renderResult(r);
+  } catch(e) {
+    clearInterval(loadingTimer);
+    loading.style.display = 'none';
+    result.style.display = 'block';
+    result.innerHTML = `<div style="background:#ef444411;border:1px solid #ef444433;border-radius:10px;padding:20px;color:var(--red)">Analysis failed. Please try again or switch to a different input mode.</div>`;
+  }
+  btn.disabled = false;
+}
+
+function buildPrompt(source, focus = 'full') {
+  return `You are an expert IPO analyst helping retail investors understand complex DRHP/prospectus documents. Analyse ${source}.
+
+${focus !== 'full' ? `Focus specifically on: ${focus}` : ''}
+
+Respond ONLY with a valid JSON object (no markdown fences):
+{
+  "companyName": "Company name",
+  "ipoType": "Fresh Issue" | "OFS" | "Mixed (Fresh + OFS)",
+  "sector": "Industry sector",
+  "overallRating": <1-10>,
+  "riskLevel": "LOW" | "MODERATE" | "HIGH" | "VERY HIGH",
+  "verdict": "SUBSCRIBE" | "AVOID" | "NEUTRAL",
+  "executiveSummary": "<3-4 sentence plain-language overview of the company and IPO>",
+  "businessModel": "<2-3 sentences on how the company makes money>",
+  "objectsOfIssue": ["use1", "use2", "use3"],
+  "keyFinancials": {
+    "revenue": "<revenue info or N/A>",
+    "profit": "<profit/loss info or N/A>",
+    "revenueGrowth": "<growth % or N/A>",
+    "debtLevel": "LOW" | "MODERATE" | "HIGH" | "N/A",
+    "roe": "<ROE or N/A>",
+    "noteworthy": "<1 key financial highlight>"
+  },
+  "redFlags": ["flag1", "flag2", "flag3"],
+  "positives": ["positive1", "positive2", "positive3"],
+  "topRisks": ["risk1", "risk2", "risk3"],
+  "promoterInfo": "<1-2 sentences on promoters>",
+  "valuation": "<1-2 sentences on whether valuation appears fair, stretched, or cheap vs peers>",
+  "investorSuitability": "Conservative" | "Moderate" | "Aggressive",
+  "keyTakeaway": "<1 punchy sentence summary a retail investor would remember>"
+}`;
+}
+
+function renderResult(r) {
+  const riskColors = { LOW: 'var(--green)', MODERATE: 'var(--gold)', HIGH: 'var(--red)', 'VERY HIGH': 'var(--red)' };
+  const vColors = { SUBSCRIBE: 'var(--green)', AVOID: 'var(--red)', NEUTRAL: 'var(--gold)' };
+  const rc = riskColors[r.riskLevel] || 'var(--gold)';
+  const vc = vColors[r.verdict] || 'var(--gold)';
+  const ratingColor = r.overallRating >= 7 ? 'var(--green)' : r.overallRating >= 5 ? 'var(--gold)' : 'var(--red)';
+
+  const kfItems = [
+    ['Revenue', r.keyFinancials?.revenue],
+    ['Profit/Loss', r.keyFinancials?.profit],
+    ['Revenue Growth', r.keyFinancials?.revenueGrowth],
+    ['Debt Level', r.keyFinancials?.debtLevel],
+    ['ROE', r.keyFinancials?.roe],
+  ].filter(([,v]) => v && v !== 'N/A');
+
+  const result = document.getElementById('resultArea');
+  result.style.display = 'block';
+  result.className = 'fade-up';
+
+  result.innerHTML = `
+    <!-- Header -->
+    <div class="card" style="padding:24px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+      <div>
+        <div style="font-family:var(--font-display);font-size:26px;font-weight:900">${r.companyName}</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <span class="tag tag--muted">${r.sector}</span>
+          <span class="tag tag--blue">${r.ipoType}</span>
+          <span class="tag" style="background:${rc}18;color:${rc};border:1px solid ${rc}44">${r.riskLevel} RISK</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="text-align:center">
+          <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:4px">RATING</div>
+          <div style="font-family:var(--font-display);font-size:36px;font-weight:900;color:${ratingColor};line-height:1">${r.overallRating}<span style="font-size:16px;color:var(--muted)">/10</span></div>
+        </div>
+        <div style="background:${vc}18;border:2px solid ${vc};border-radius:10px;padding:12px 20px;text-align:center">
+          <div style="font-size:10px;color:var(--muted);font-family:var(--font-mono);letter-spacing:2px">VERDICT</div>
+          <div style="font-size:20px;font-weight:900;color:${vc};font-family:var(--font-mono)">${r.verdict}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Takeaway Banner -->
+    <div style="background:var(--gold)10;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 20px;margin-bottom:18px">
+      <span style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px">KEY TAKEAWAY: </span>
+      <span style="color:var(--text);font-size:14px;font-weight:600">${r.keyTakeaway}</span>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="section-card" style="margin-bottom:18px">
+      <div class="section-card__label" style="color:var(--gold)">📋 Executive Summary</div>
+      <p style="color:var(--muted);line-height:1.85;font-size:15px;margin:0">${r.executiveSummary}</p>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)">
+        <strong style="color:var(--text)">Business Model:</strong> ${r.businessModel}
+      </div>
+    </div>
+
+    <!-- Financials + Objects grid -->
+    <div class="grid-2" style="gap:18px;margin-bottom:18px">
+      <div class="section-card">
+        <div class="section-card__label" style="color:var(--blue)">📊 Key Financials</div>
+        ${kfItems.map(([k,v]) => `
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
+            <span style="color:var(--muted)">${k}</span>
+            <span style="color:var(--text);font-family:var(--font-mono)">${v}</span>
+          </div>`).join('')}
+        <div style="margin-top:12px;font-size:13px;color:var(--gold);font-style:italic">★ ${r.keyFinancials?.noteworthy || ''}</div>
+      </div>
+      <div class="section-card">
+        <div class="section-card__label" style="color:var(--blue)">💰 Use of IPO Proceeds</div>
+        ${(r.objectsOfIssue || []).map((o,i) => `
+          <div class="bullet-item">
+            <span style="color:var(--gold);font-family:var(--font-mono);font-size:12px">${String(i+1).padStart(2,'0')}</span>
+            <span style="color:var(--text);font-size:13px;line-height:1.6">${o}</span>
+          </div>`).join('')}
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)">
+          <strong style="color:var(--text)">Valuation:</strong> ${r.valuation}
+        </div>
+      </div>
+    </div>
+
+    <!-- Red Flags + Positives -->
+    <div class="grid-2" style="gap:18px;margin-bottom:18px">
+      <div class="section-card" style="border-color:#ef444433">
+        <div class="section-card__label" style="color:var(--red)">⚠ Red Flags</div>
+        ${(r.redFlags || []).map(f => `<div class="bullet-item"><span style="color:var(--red)">✕</span><span style="color:var(--text);font-size:13px;line-height:1.6">${f}</span></div>`).join('')}
+      </div>
+      <div class="section-card" style="border-color:#22c55e33">
+        <div class="section-card__label" style="color:var(--green)">✦ Positives</div>
+        ${(r.positives || []).map(p => `<div class="bullet-item"><span style="color:var(--green)">✓</span><span style="color:var(--text);font-size:13px;line-height:1.6">${p}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <!-- Risks + Promoter -->
+    <div class="grid-2" style="gap:18px;margin-bottom:18px">
+      <div class="section-card">
+        <div class="section-card__label" style="color:var(--red)">🔍 Top Risk Factors</div>
+        ${(r.topRisks || []).map((risk,i) => `
+          <div class="bullet-item">
+            <span style="background:var(--red)22;color:var(--red);font-family:var(--font-mono);font-size:11px;padding:2px 6px;border-radius:3px;flex-shrink:0">R${i+1}</span>
+            <span style="color:var(--muted);font-size:13px;line-height:1.6">${risk}</span>
+          </div>`).join('')}
+      </div>
+      <div class="section-card">
+        <div class="section-card__label" style="color:var(--gold)">👤 Promoter & Suitability</div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:14px">${r.promoterInfo}</p>
+        <div style="padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:6px">SUITABLE FOR</div>
+          <span class="tag tag--gold" style="font-size:12px">${r.investorSuitability} Investors</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+      <a href="analyser.html?q=${encodeURIComponent((r.companyName || '') + ' IPO')}" class="btn btn--gold" style="font-size:12px;padding:11px 22px">Full AI Analyser →</a>
+      <a href="calculator.html" class="btn btn--outline" style="font-size:12px;padding:11px 22px">Return Calculator →</a>
+      <button onclick="document.getElementById('resultArea').style.display='none'" style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:11px 20px;cursor:pointer;font-family:var(--font-mono);font-size:11px">Analyse Another →</button>
+    </div>
+
+    <div style="margin-top:20px;font-size:11px;color:var(--muted);text-align:center;font-style:italic;line-height:1.7">
+      ⚡ AI-generated summary for educational purposes only. Not SEBI-registered financial advice. Always read the full DRHP and consult a qualified advisor.
+    </div>
+  `;
+
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>

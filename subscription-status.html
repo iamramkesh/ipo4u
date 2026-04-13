@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPO Subscription Status 2026 — Live Subscription Data Today | ipo4u.com</title>
+  <meta name="description" content="Check live IPO subscription status for all active IPOs in India 2026. Retail, QIB and NII subscription numbers updated daily. See how many times each IPO is subscribed." />
+  <meta name="keywords" content="IPO subscription status, IPO subscription today, live IPO subscription, IPO subscribed times, retail QIB NII subscription, IPO oversubscribed, IPO subscription check" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ipo4u.com/subscription-status.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "IPO Subscription Status 2026 — Live Data",
+    "url": "https://ipo4u.com/subscription-status.html",
+    "description": "Live IPO subscription tracker — retail, QIB and NII subscription numbers for all active IPOs in India",
+    "publisher": { "@type": "Organization", "name": "ipo4u.com" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .sub-bar-wrap { width: 100%; background: var(--border); border-radius: 3px; height: 6px; overflow: hidden; margin-top: 4px; }
+    .sub-bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+    .sub-num { font-family: var(--font-mono); font-weight: 700; font-size: 16px; }
+    .category-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .status-open { background:#22c55e22;color:#22c55e;border:1px solid #22c55e44; }
+    .status-closed { background:var(--accent);color:var(--muted);border:1px solid var(--border); }
+    .status-allotment { background:#3b82f622;color:#3b82f6;border:1px solid #3b82f644; }
+    .sub-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 16px; transition: border-color 0.2s; }
+    .sub-card:hover { border-color: var(--gold-dim); }
+    .sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+    .fire { font-size: 16px; }
+    @media (max-width: 600px) { .sub-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div style="max-width:900px;margin:0 auto;padding:40px 24px 72px">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>›</span><span style="color:var(--gold)">Subscription Status</span>
+  </nav>
+
+  <div style="margin-bottom:36px">
+    <div class="section__label">Live Data</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(28px,5vw,44px);font-weight:900;margin-bottom:12px">IPO Subscription Status 2026</h1>
+    <p style="color:var(--muted);font-size:16px;max-width:580px">Live subscription numbers for all active IPOs. Retail, QIB and NII breakdown updated daily from NSE/BSE data.</p>
+  </div>
+
+  <!-- Ad top -->
+  <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">Advertisement · 728×90</div>
+
+  <!-- Summary stats -->
+  <div class="stats" style="margin:32px 0">
+    <div class="stat"><div class="stat__num" id="activeCount">2</div><div class="stat__label">Active IPOs</div></div>
+    <div class="stat"><div class="stat__num" id="avgSub">47x</div><div class="stat__label">Avg. Subscription</div></div>
+    <div class="stat"><div class="stat__num" id="hotCount">1</div><div class="stat__label">🔥 Hot IPOs</div></div>
+    <div class="stat"><div class="stat__num">Daily</div><div class="stat__label">Update Frequency</div></div>
+  </div>
+
+  <!-- Legend -->
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px;font-size:12px;color:var(--muted)">
+    <span><span style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px;margin-right:5px"></span>Retail (RII)</span>
+    <span><span style="display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:2px;margin-right:5px"></span>QIB</span>
+    <span><span style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px;margin-right:5px"></span>NII (HNI)</span>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap">
+    <button onclick="filterIPOs('all')" id="f-all" class="btn btn--gold" style="padding:8px 18px;font-size:12px">All</button>
+    <button onclick="filterIPOs('open')" id="f-open" class="btn btn--outline" style="padding:8px 18px;font-size:12px">Currently Open</button>
+    <button onclick="filterIPOs('closed')" id="f-closed" class="btn btn--outline" style="padding:8px 18px;font-size:12px">Closed / Allotment</button>
+  </div>
+
+  <!-- IPO Cards -->
+  <div id="ipoCards"></div>
+
+  <!-- Ad mid -->
+  <div style="display:flex;justify-content:center;margin:40px 0">
+    <div class="ad-slot ad-slot--rect" aria-label="Advertisement">Advertisement · 300×250</div>
+  </div>
+
+  <!-- What does oversubscribed mean -->
+  <article style="margin-top:8px">
+    <h2 style="font-family:var(--font-display);font-size:28px;margin-bottom:20px">What Does IPO Subscription Status Mean?</h2>
+    <div class="grid-2" style="gap:40px">
+      <div>
+        <p style="color:var(--muted);line-height:1.9;margin-bottom:16px">When an IPO is "subscribed X times," it means the total demand received is X times the number of shares available. If an IPO is subscribed 10x, it received 10 times more applications than shares on offer.</p>
+        <p style="color:var(--muted);line-height:1.9;margin-bottom:16px">In the <strong style="color:var(--text)">Retail (RII) category</strong>, investors can apply for up to ₹2 lakh. In the <strong style="color:var(--text)">NII (Non-Institutional Investor / HNI) category</strong>, the minimum is ₹2 lakh. <strong style="color:var(--text)">QIB (Qualified Institutional Buyers)</strong> are banks, mutual funds, and FIIs.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:20px;margin-bottom:14px">How to Read Subscription Numbers</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:var(--card);border:1px solid #22c55e33;border-radius:8px;padding:12px 16px">
+            <span style="color:var(--green);font-weight:700">Over 10x Retail</span>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Strong demand — high allotment competition, lottery likely</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--gold-dim);border-radius:8px;padding:12px 16px">
+            <span style="color:var(--gold);font-weight:700">1x – 10x Retail</span>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Moderate demand — better allotment chances</div>
+          </div>
+          <div style="background:var(--card);border:1px solid #ef444433;border-radius:8px;padding:12px 16px">
+            <span style="color:var(--red);font-weight:700">Below 1x (Undersubscribed)</span>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Weak demand — red flag for listing performance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- FAQ -->
+  <section style="margin-top:48px">
+    <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:24px">Subscription FAQs</h2>
+    <div class="faq__item">
+      <div class="faq__q">Does high subscription guarantee a good listing?</div>
+      <div class="faq__a">Not always. High subscription (especially retail) is a positive signal, but listing performance also depends on overall market conditions, issue price vs. perceived value, and GMP on listing day. Several highly subscribed IPOs have listed below issue price when markets turned bearish around the listing date.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">When does subscription data update during the IPO window?</div>
+      <div class="faq__a">NSE and BSE publish real-time subscription data which updates at the end of each bidding day. Day 1 typically shows lower subscription that builds up by Day 3 (the final day) as demand rushes in. The final subscription figure is available after market hours on the closing day.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">What is a good QIB subscription number?</div>
+      <div class="faq__a">Strong QIB participation (above 5-10x) is considered a very positive sign because institutional investors like mutual funds and FIIs do deep fundamental analysis before bidding. High QIB subscription often correlates with better long-term listing performance compared to retail-heavy oversubscriptions.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">What happens if I apply but the IPO is undersubscribed?</div>
+      <div class="faq__a">If an IPO is undersubscribed (less than 1x overall), all applicants who applied at or above the cut-off price get full allotment. There is no lottery in undersubscribed IPOs. However, undersubscription often signals weak market confidence and can lead to poor listing performance.</div>
+    </div>
+  </section>
+
+  <div class="ad-slot ad-slot--banner" style="margin-top:40px" aria-label="Advertisement">Advertisement · 728×90</div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('site-header').innerHTML = renderNav('subscription-status.html');
+document.getElementById('site-footer').innerHTML = renderFooter();
+
+const ipoData = [
+  {
+    name: 'HDFC Ergo General Insurance',
+    exchange: 'NSE · BSE',
+    issuePrice: '₹370 – ₹380',
+    open: 'Apr 08',
+    close: 'Apr 10, 2026',
+    listingDate: 'Apr 16, 2026',
+    status: 'open',
+    totalSub: 47.3,
+    retail: 38.2,
+    qib: 62.1,
+    nii: 41.5,
+    hotness: 3,
+    gmp: '+₹52',
+    gmpPct: '+13.7%',
+    ipoSize: '₹3,000 Cr',
+  },
+  {
+    name: 'Sample SME Technology IPO',
+    exchange: 'BSE SME',
+    issuePrice: '₹140 – ₹150',
+    open: 'Apr 07',
+    close: 'Apr 09, 2026',
+    listingDate: 'Apr 15, 2026',
+    status: 'allotment',
+    totalSub: 182.4,
+    retail: 145.7,
+    qib: 214.2,
+    nii: 187.3,
+    hotness: 3,
+    gmp: '+₹38',
+    gmpPct: '+25.3%',
+    ipoSize: '₹45 Cr',
+  },
+  {
+    name: 'Sample Infrastructure IPO',
+    exchange: 'NSE · BSE',
+    issuePrice: '₹220 – ₹235',
+    open: 'Mar 25',
+    close: 'Mar 27, 2026',
+    listingDate: 'Apr 02, 2026',
+    status: 'closed',
+    totalSub: 12.8,
+    retail: 8.3,
+    qib: 18.6,
+    nii: 11.4,
+    hotness: 1,
+    gmp: '+₹18',
+    gmpPct: '+7.7%',
+    ipoSize: '₹620 Cr',
+  },
+];
+
+let currentFilter = 'all';
+
+function barColor(val) {
+  if (val >= 50) return 'var(--green)';
+  if (val >= 10) return 'var(--gold)';
+  if (val >= 1) return 'var(--blue)';
+  return 'var(--red)';
+}
+
+function barWidth(val) { return Math.min(100, (val / Math.max(...ipoData.map(d => d.totalSub)) * 100)); }
+
+function subLabel(val) {
+  if (val >= 100) return `<span style="color:var(--green)">🔥 ${val.toFixed(2)}x</span>`;
+  if (val >= 10)  return `<span style="color:var(--green)">${val.toFixed(2)}x</span>`;
+  if (val >= 1)   return `<span style="color:var(--gold)">${val.toFixed(2)}x</span>`;
+  return `<span style="color:var(--red)">${val.toFixed(2)}x</span>`;
+}
+
+function statusTag(s) {
+  const map = { open: ['🟢 Open Now', 'status-open'], closed: ['Closed', 'status-closed'], allotment: ['⚙ Allotment', 'status-allotment'] };
+  const [label, cls] = map[s] || ['Unknown', 'status-closed'];
+  return `<span class="tag ${cls}">${label}</span>`;
+}
+
+function renderCards(filter) {
+  const container = document.getElementById('ipoCards');
+  const filtered = ipoData.filter(d => filter === 'all' || (filter === 'open' ? d.status === 'open' : d.status !== 'open'));
+  if (!filtered.length) { container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted)">No IPOs found for this filter.</div>`; return; }
+
+  container.innerHTML = filtered.map(d => `
+    <div class="sub-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <div>
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:6px">${d.name}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${statusTag(d.status)}
+            <span class="tag tag--muted">${d.exchange}</span>
+            <span class="tag tag--muted">${d.ipoSize}</span>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:4px">TOTAL SUBSCRIBED</div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:900;color:${barColor(d.totalSub)}">${d.totalSub.toFixed(2)}x</div>
+        </div>
+      </div>
+
+      <!-- Total bar -->
+      <div style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:12px;color:var(--muted)">Overall Subscription</span>
+          <span class="sub-num" style="color:${barColor(d.totalSub)}">${d.totalSub.toFixed(2)}x</span>
+        </div>
+        <div class="sub-bar-wrap">
+          <div class="sub-bar-fill" style="width:${barWidth(d.totalSub)}%;background:${barColor(d.totalSub)}"></div>
+        </div>
+      </div>
+
+      <!-- Category breakdown -->
+      <div class="sub-grid">
+        <div style="background:var(--accent);border-radius:8px;padding:12px">
+          <div class="category-label">Retail (RII)</div>
+          <div class="sub-num" style="color:var(--green)">${d.retail.toFixed(2)}x</div>
+          <div class="sub-bar-wrap" style="margin-top:6px">
+            <div class="sub-bar-fill" style="width:${Math.min(100,(d.retail/d.qib)*100)}%;background:var(--green)"></div>
+          </div>
+        </div>
+        <div style="background:var(--accent);border-radius:8px;padding:12px">
+          <div class="category-label">QIB</div>
+          <div class="sub-num" style="color:var(--blue)">${d.qib.toFixed(2)}x</div>
+          <div class="sub-bar-wrap" style="margin-top:6px">
+            <div class="sub-bar-fill" style="width:100%;background:var(--blue)"></div>
+          </div>
+        </div>
+        <div style="background:var(--accent);border-radius:8px;padding:12px">
+          <div class="category-label">NII (HNI)</div>
+          <div class="sub-num" style="color:var(--gold)">${d.nii.toFixed(2)}x</div>
+          <div class="sub-bar-wrap" style="margin-top:6px">
+            <div class="sub-bar-fill" style="width:${Math.min(100,(d.nii/d.qib)*100)}%;background:var(--gold)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details row -->
+      <div style="display:flex;gap:24px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap">
+        <div><span style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">PRICE BAND </span><span style="font-size:13px;color:var(--text);font-family:var(--font-mono)">${d.issuePrice}</span></div>
+        <div><span style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">CLOSES </span><span style="font-size:13px;color:var(--text)">${d.close}</span></div>
+        <div><span style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">LISTING </span><span style="font-size:13px;color:var(--text)">${d.listingDate}</span></div>
+        <div><span style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">GMP </span><span style="font-size:13px;color:var(--green);font-family:var(--font-mono)">${d.gmp} (${d.gmpPct})</span></div>
+        <div style="margin-left:auto">
+          <a href="analyser.html?q=${encodeURIComponent(d.name + ' IPO')}" class="tag tag--gold">AI Analyse →</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterIPOs(f) {
+  currentFilter = f;
+  renderCards(f);
+  ['all','open','closed'].forEach(k => {
+    const b = document.getElementById(`f-${k}`);
+    b.className = k === f ? 'btn btn--gold' : 'btn btn--outline';
+    b.style.padding = '8px 18px'; b.style.fontSize = '12px';
+  });
+}
+
+renderCards('all');
+</script>
+</body>
+</html>

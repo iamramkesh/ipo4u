@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPO Return Calculator 2026 — Calculate Listing Gain & Profit | ipo4u.com</title>
+  <meta name="description" content="Free IPO return calculator. Calculate your listing gain, profit/loss, and return percentage for any IPO. Enter issue price, GMP, lot size and investment amount to see your expected returns." />
+  <meta name="keywords" content="IPO return calculator, IPO listing gain calculator, IPO profit calculator, IPO investment calculator, Grey market premium calculator, IPO lot size calculator India" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ipo4u.com/calculator.html" />
+  <meta property="og:title" content="Free IPO Return Calculator — Calculate Your Listing Gain" />
+  <meta property="og:description" content="Enter issue price, GMP and lot size to instantly calculate your IPO profit, loss, and return percentage." />
+  <meta property="og:url" content="https://ipo4u.com/calculator.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "IPO Return Calculator",
+    "url": "https://ipo4u.com/calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "description": "Free calculator to compute IPO listing gains, profit/loss, and investment returns",
+    "publisher": { "@type": "Organization", "name": "ipo4u.com" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .calc-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 72px; }
+    .num-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 13px 16px; color: var(--text); font-size: 16px; font-family: var(--font-mono); transition: border-color 0.2s; -moz-appearance: textfield; }
+    .num-input::-webkit-outer-spin-button, .num-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .num-input:focus { outline: none; border-color: var(--gold-dim); }
+    .input-prefix { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gold); font-family: var(--font-mono); font-size: 15px; pointer-events: none; }
+    .input-wrap { position: relative; }
+    .input-wrap .num-input { padding-left: 30px; }
+    .result-big { font-family: var(--font-display); font-weight: 900; }
+    .range-slider { width: 100%; -webkit-appearance: none; height: 4px; border-radius: 2px; background: var(--border); outline: none; cursor: pointer; }
+    .range-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); cursor: pointer; border: 2px solid var(--bg); box-shadow: 0 0 8px var(--gold-dim); }
+    .scenario-card { padding: 20px; border-radius: 10px; border: 1px solid; text-align: center; }
+    @keyframes count-up { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+    .animate-in { animation: count-up 0.4s ease; }
+    .tab-btn { padding: 10px 24px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; }
+    .tab-btn:first-child { border-radius: 8px 0 0 8px; }
+    .tab-btn:last-child { border-radius: 0 8px 8px 0; }
+    .tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="calc-wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>›</span><span style="color:var(--gold)">IPO Return Calculator</span>
+  </nav>
+
+  <div style="text-align:center;margin-bottom:40px">
+    <div style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--gold);background:#d4a84312;border:1px solid var(--gold-dim);padding:4px 14px;border-radius:20px;margin-bottom:16px">🧮 Free Financial Tool</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(30px,5vw,48px);font-weight:900;margin-bottom:12px">IPO <span style="color:var(--gold)">Return Calculator</span></h1>
+    <p style="color:var(--muted);font-size:16px;max-width:500px;margin:0 auto">Calculate your listing gain, total profit, and return % for any IPO investment. Supports GMP-based estimation.</p>
+  </div>
+
+  <!-- Ad top -->
+  <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">Advertisement · 728×90</div>
+
+  <!-- Mode toggle -->
+  <div style="display:flex;justify-content:center;margin:32px 0 28px">
+    <div>
+      <button class="tab-btn active" id="tab-gmp" onclick="switchMode('gmp')">GMP-BASED</button>
+      <button class="tab-btn" id="tab-price" onclick="switchMode('price')">LISTING PRICE</button>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:28px;align-items:flex-start">
+    <!-- Input Panel -->
+    <div class="card" style="padding:28px">
+      <div style="font-size:11px;color:var(--gold);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:24px">INPUT PARAMETERS</div>
+
+      <div style="margin-bottom:20px">
+        <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Issue Price (₹) *</label>
+        <div class="input-wrap">
+          <span class="input-prefix">₹</span>
+          <input class="num-input" type="number" id="issuePrice" value="500" min="1" oninput="calculate()" />
+        </div>
+      </div>
+
+      <div id="gmp-section" style="margin-bottom:20px">
+        <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">GMP — Grey Market Premium (₹)</label>
+        <div class="input-wrap">
+          <span class="input-prefix">₹</span>
+          <input class="num-input" type="number" id="gmpVal" value="75" oninput="calculate()" />
+        </div>
+        <div style="margin-top:12px">
+          <input type="range" class="range-slider" id="gmpSlider" min="-200" max="1000" value="75" oninput="document.getElementById('gmpVal').value=this.value;calculate()" />
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:4px">
+            <span>-₹200</span><span>₹0</span><span>+₹1000</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="price-section" style="display:none;margin-bottom:20px">
+        <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Actual Listing Price (₹)</label>
+        <div class="input-wrap">
+          <span class="input-prefix">₹</span>
+          <input class="num-input" type="number" id="listingPrice" value="575" oninput="calculate()" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px">
+        <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Lot Size (Shares per Lot) *</label>
+        <input class="num-input" type="number" id="lotSize" value="35" min="1" oninput="calculate()" />
+      </div>
+
+      <div style="margin-bottom:24px">
+        <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Number of Lots Applied</label>
+        <input class="num-input" type="number" id="numLots" value="1" min="1" max="14" oninput="calculate()" />
+        <p style="font-size:11px;color:var(--muted);margin-top:6px">Max 13-14 lots for retail category (up to ₹2 lakh)</p>
+      </div>
+
+      <div style="margin-bottom:24px">
+        <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Brokerage + Charges (₹)</label>
+        <div class="input-wrap">
+          <span class="input-prefix">₹</span>
+          <input class="num-input" type="number" id="charges" value="30" min="0" oninput="calculate()" />
+        </div>
+      </div>
+
+      <button onclick="calculate()" style="width:100%;padding:13px;background:var(--gold);color:#000;border:none;border-radius:8px;font-size:13px;font-weight:700;font-family:var(--font-mono);letter-spacing:2px;cursor:pointer;text-transform:uppercase">CALCULATE RETURNS</button>
+    </div>
+
+    <!-- Result Panel -->
+    <div>
+      <!-- Main Result -->
+      <div class="card" id="mainResult" style="padding:28px;margin-bottom:20px;text-align:center">
+        <div style="font-size:11px;color:var(--gold);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:20px">YOUR RETURN ESTIMATE</div>
+
+        <div id="profitDisplay" style="margin-bottom:12px">
+          <div style="font-size:13px;color:var(--muted);font-family:var(--font-mono);margin-bottom:6px">NET PROFIT / LOSS</div>
+          <div class="result-big animate-in" id="profitAmt" style="font-size:48px;color:var(--green)">+₹2,625</div>
+        </div>
+
+        <div style="display:flex;gap:20px;justify-content:center;margin:20px 0;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+          <div>
+            <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">RETURN %</div>
+            <div class="result-big" id="returnPct" style="font-size:28px;color:var(--green)">+15%</div>
+          </div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div>
+            <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">INVESTMENT</div>
+            <div class="result-big" id="investAmt" style="font-size:28px;color:var(--text)">₹17,500</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left">
+          <div style="background:var(--accent);border-radius:8px;padding:12px">
+            <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:4px">LISTING PRICE</div>
+            <div id="calcListingPrice" style="font-size:16px;font-weight:700;font-family:var(--font-mono);color:var(--text)">₹575</div>
+          </div>
+          <div style="background:var(--accent);border-radius:8px;padding:12px">
+            <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:4px">TOTAL SHARES</div>
+            <div id="totalShares" style="font-size:16px;font-weight:700;font-family:var(--font-mono);color:var(--text)">35</div>
+          </div>
+          <div style="background:var(--accent);border-radius:8px;padding:12px">
+            <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:4px">SELL VALUE</div>
+            <div id="sellValue" style="font-size:16px;font-weight:700;font-family:var(--font-mono);color:var(--text)">₹20,125</div>
+          </div>
+          <div style="background:var(--accent);border-radius:8px;padding:12px">
+            <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:4px">GMP GAIN/SHARE</div>
+            <div id="gainPerShare" style="font-size:16px;font-weight:700;font-family:var(--font-mono);color:var(--green)">+₹75</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Allotment Scenarios -->
+      <div class="card" style="padding:24px">
+        <div style="font-size:11px;color:var(--gold);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:16px">ALLOTMENT SCENARIOS</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px" id="scenarios">
+          <!-- JS rendered -->
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:14px;font-style:italic">* Allotment is a lottery. In retail category, you receive 0 or exactly 1 lot.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tax note -->
+  <div style="background:var(--gold)08;border:1px solid var(--gold-dim)33;border-radius:8px;padding:16px 20px;margin:28px 0;font-size:13px;color:var(--muted);line-height:1.8">
+    <strong style="color:var(--text)">📌 Tax Note:</strong> If you sell on listing day, gains are treated as <strong style="color:var(--text)">Short-Term Capital Gains (STCG)</strong> and taxed at 20% (post-Budget 2024). This calculator shows pre-tax returns. Deduct 20% STCG for post-tax profit on listing day sales.
+  </div>
+
+  <!-- Ad mid -->
+  <div style="display:flex;justify-content:center;margin:32px 0">
+    <div class="ad-slot ad-slot--rect" aria-label="Advertisement">Advertisement · 300×250</div>
+  </div>
+
+  <!-- Multiple family members section -->
+  <div class="card" style="padding:28px;margin-bottom:32px">
+    <div style="font-size:11px;color:var(--gold);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:16px">MULTI-ACCOUNT STRATEGY</div>
+    <h2 style="font-family:var(--font-display);font-size:22px;margin-bottom:12px">Applying from Multiple Family Accounts</h2>
+    <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">In retail category IPOs, every unique PAN gets one lottery entry for 1 lot — regardless of how many lots you apply for up to ₹2 lakh. Applying from multiple family members' demat accounts (different PANs) multiplies your chances.</p>
+    <div id="multiCalc" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px;font-style:italic">Based on current inputs. Assumes each application gets allotted 1 lot.</p>
+  </div>
+
+  <!-- Educational content for SEO -->
+  <article style="margin-top:48px">
+    <h2 style="font-family:var(--font-display);font-size:28px;margin-bottom:20px">How to Calculate IPO Listing Gains</h2>
+    <div class="grid-2" style="gap:40px">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:20px;color:var(--gold);margin-bottom:12px">GMP-Based Calculation</h3>
+        <p style="color:var(--muted);line-height:1.9;margin-bottom:12px">When the IPO is active (before listing), you can estimate your listing gain using the Grey Market Premium (GMP):</p>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:var(--font-mono);font-size:13px;color:var(--text)">
+          <div style="margin-bottom:8px">Est. Listing Price = Issue Price + GMP</div>
+          <div style="margin-bottom:8px">Profit/Share = Listing Price − Issue Price</div>
+          <div style="margin-bottom:8px">Total Profit = Profit/Share × Total Shares</div>
+          <div style="color:var(--gold)">Return % = (Profit ÷ Investment) × 100</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:20px;color:var(--gold);margin-bottom:12px">Example: HDFC Ergo IPO</h3>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;font-size:14px">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--muted)">Issue Price</span><span style="font-family:var(--font-mono);color:var(--text)">₹380</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--muted)">GMP</span><span style="font-family:var(--font-mono);color:var(--green)">+₹52</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--muted)">Est. Listing</span><span style="font-family:var(--font-mono);color:var(--text)">₹432</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--muted)">Lot Size</span><span style="font-family:var(--font-mono);color:var(--text)">39 shares</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--muted)">Investment</span><span style="font-family:var(--font-mono);color:var(--text)">₹14,820</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0">
+            <span style="color:var(--green);font-weight:700">Est. Gain</span><span style="font-family:var(--font-mono);color:var(--green);font-weight:700">+₹2,028 (+13.7%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- FAQ -->
+  <section style="margin-top:56px" aria-labelledby="calc-faq">
+    <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:24px" id="calc-faq">IPO Calculator — Frequently Asked Questions</h2>
+    <div class="faq__item">
+      <div class="faq__q">How accurate is the GMP-based listing gain estimate?</div>
+      <div class="faq__a">GMP-based estimates are indicative, not guaranteed. GMP reflects grey market sentiment which can be quite accurate for heavily oversubscribed IPOs but can deviate significantly for smaller or less-tracked IPOs. Historical data shows GMP is within 10-15% of actual listing price in about 70% of cases for mainboard IPOs.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">Should I apply for maximum lots to maximise IPO profit?</div>
+      <div class="faq__a">In the retail category (up to ₹2 lakh), each application gets only 1 lottery entry regardless of lot count. Applying for 1 lot vs 13 lots gives you the same allotment probability. The smart strategy is to apply from multiple family members' PAN accounts — each gets a separate lottery entry.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">What taxes apply on IPO listing gains in India?</div>
+      <div class="faq__a">If you sell shares on listing day or within 12 months of allotment, gains are taxed as Short-Term Capital Gains (STCG) at 20%. If you hold for more than 12 months, gains above ₹1.25 lakh are taxed as Long-Term Capital Gains (LTCG) at 12.5%. These rates are as per Budget 2024 and may change.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">What is the minimum IPO investment amount in India?</div>
+      <div class="faq__a">The minimum IPO investment in India is one lot, which is typically priced between ₹10,000 and ₹15,000 for most mainboard IPOs. SEBI mandates that the minimum application amount be approximately ₹15,000 for mainboard IPOs. SME IPOs can sometimes have higher minimum lot sizes.</div>
+    </div>
+  </section>
+
+  <div class="ad-slot ad-slot--banner" style="margin-top:40px" aria-label="Advertisement">Advertisement · 728×90</div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('site-header').innerHTML = renderNav('calculator.html');
+document.getElementById('site-footer').innerHTML = renderFooter();
+
+let mode = 'gmp';
+
+function switchMode(m) {
+  mode = m;
+  document.getElementById('gmp-section').style.display = m === 'gmp' ? 'block' : 'none';
+  document.getElementById('price-section').style.display = m === 'price' ? 'block' : 'none';
+  document.getElementById('tab-gmp').className = m === 'gmp' ? 'tab-btn active' : 'tab-btn';
+  document.getElementById('tab-price').className = m === 'price' ? 'tab-btn active' : 'tab-btn';
+  calculate();
+}
+
+function fmt(n) {
+  return '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
+}
+
+function calculate() {
+  const issue = parseFloat(document.getElementById('issuePrice').value) || 0;
+  const gmp = parseFloat(document.getElementById('gmpVal').value) || 0;
+  const listPriceInput = parseFloat(document.getElementById('listingPrice').value) || 0;
+  const lotSize = parseInt(document.getElementById('lotSize').value) || 1;
+  const numLots = parseInt(document.getElementById('numLots').value) || 1;
+  const charges = parseFloat(document.getElementById('charges').value) || 0;
+
+  // Sync slider
+  document.getElementById('gmpSlider').value = gmp;
+
+  const estListing = mode === 'gmp' ? issue + gmp : listPriceInput;
+  const totalShares = lotSize * numLots;
+  const investment = issue * totalShares;
+  const sellVal = estListing * totalShares;
+  const profit = sellVal - investment - charges;
+  const returnPct = investment > 0 ? (profit / investment) * 100 : 0;
+  const gainPerShare = estListing - issue;
+
+  const profitColor = profit >= 0 ? 'var(--green)' : 'var(--red)';
+  const sign = profit >= 0 ? '+' : '-';
+
+  document.getElementById('profitAmt').style.color = profitColor;
+  document.getElementById('profitAmt').textContent = (profit >= 0 ? '+' : '-') + fmt(profit);
+  document.getElementById('profitAmt').className = 'result-big animate-in';
+  setTimeout(() => document.getElementById('profitAmt').className = 'result-big', 100);
+
+  document.getElementById('returnPct').style.color = profitColor;
+  document.getElementById('returnPct').textContent = (returnPct >= 0 ? '+' : '') + returnPct.toFixed(2) + '%';
+
+  document.getElementById('investAmt').textContent = fmt(investment);
+  document.getElementById('calcListingPrice').textContent = fmt(estListing);
+  document.getElementById('totalShares').textContent = totalShares.toLocaleString('en-IN');
+  document.getElementById('sellValue').textContent = fmt(sellVal);
+  document.getElementById('gainPerShare').textContent = (gainPerShare >= 0 ? '+' : '') + fmt(gainPerShare);
+  document.getElementById('gainPerShare').style.color = gainPerShare >= 0 ? 'var(--green)' : 'var(--red)';
+
+  // Allotment scenarios
+  const scenarios = [
+    { label: 'Not Allotted', lots: 0 },
+    { label: '1 Lot', lots: 1 },
+    { label: '2 Lots', lots: 2 },
+  ];
+  document.getElementById('scenarios').innerHTML = scenarios.map(s => {
+    const p = (estListing - issue) * lotSize * s.lots - charges;
+    const c = p > 0 ? '#22c55e' : p < 0 ? '#ef4444' : 'var(--muted)';
+    const bg = p > 0 ? '#22c55e' : p < 0 ? '#ef4444' : 'var(--border)';
+    return `<div class="scenario-card" style="background:${bg}10;border-color:${bg}40">
+      <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:6px">${s.label}</div>
+      <div style="font-size:20px;font-weight:900;font-family:var(--font-display);color:${c}">${s.lots === 0 ? '—' : (p >= 0 ? '+' : '') + fmt(p)}</div>
+    </div>`;
+  }).join('');
+
+  // Multi-account
+  const perLot = (estListing - issue) * lotSize - charges;
+  document.getElementById('multiCalc').innerHTML = [1,2,3,4].map(n => {
+    const total = perLot * n;
+    return `<div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center">
+      <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:6px">${n} Account${n>1?'s':''}</div>
+      <div style="font-size:18px;font-weight:700;font-family:var(--font-mono);color:${total>=0?'var(--green)':'var(--red)'}">
+        ${total >= 0 ? '+' : ''}${fmt(total)}
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">if all allotted</div>
+    </div>`;
+  }).join('');
+}
+
+calculate();
+</script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Should I Apply for This IPO? AI Advisor | ipo4u.com</title>
+  <meta name="description" content="Free AI-powered IPO advisor. Get a personalised recommendation on whether to apply for any IPO based on your risk profile, investment amount, and goals. India's smartest IPO decision tool." />
+  <meta name="keywords" content="should I apply for IPO, IPO advisor India, IPO recommendation, is this IPO good, IPO for beginners, IPO risk profile, personalised IPO advice" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ipo4u.com/should-i-apply.html" />
+  <meta property="og:title" content="Should I Apply for This IPO? — Free AI Advisor" />
+  <meta property="og:description" content="Get a personalised AI recommendation on any IPO based on your profile, risk appetite, and investment goals." />
+  <meta property="og:url" content="https://ipo4u.com/should-i-apply.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Should I Apply for This IPO? — AI Advisor",
+    "url": "https://ipo4u.com/should-i-apply.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "publisher": { "@type": "Organization", "name": "ipo4u.com" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .advisor-wrap { max-width: 820px; margin: 0 auto; padding: 40px 24px 72px; }
+    .option-grid { display: grid; gap: 10px; }
+    .option-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .option-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .option-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+      border-radius: 8px; padding: 12px 16px; cursor: pointer; text-align: left;
+      font-family: var(--font-body); font-size: 14px; line-height: 1.4;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--gold-dim); color: var(--text); }
+    .option-btn.selected { border-color: var(--gold); background: var(--gold)15; color: var(--gold); }
+    .option-btn .opt-emoji { font-size: 20px; display: block; margin-bottom: 6px; }
+    .option-btn .opt-label { font-weight: 600; display: block; }
+    .option-btn .opt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; display: block; }
+    .step-indicator { display: flex; gap: 8px; justify-content: center; margin-bottom: 32px; }
+    .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: all 0.3s; }
+    .step-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+    .step-dot.done { background: var(--green); }
+    @keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
+    .step-anim { animation: slideIn 0.3s ease; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .advice-box { border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+    .progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 32px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 2px; transition: width 0.4s ease; }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="advisor-wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>›</span><span style="color:var(--gold)">Should I Apply?</span>
+  </nav>
+
+  <div style="text-align:center;margin-bottom:36px">
+    <div style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--gold);background:#d4a84312;border:1px solid var(--gold-dim);padding:4px 14px;border-radius:20px;margin-bottom:16px">🤖 Personalised AI Advice</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(28px,5vw,46px);font-weight:900;margin-bottom:12px">Should I Apply<br/>for This <span style="color:var(--gold)">IPO?</span></h1>
+    <p style="color:var(--muted);font-size:15px;max-width:460px;margin:0 auto">Answer 5 quick questions. Get a personalised AI recommendation tailored to your risk profile and goals.</p>
+  </div>
+
+  <!-- Ad top -->
+  <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">Advertisement · 728×90</div>
+
+  <!-- Progress -->
+  <div style="margin:32px 0 8px">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+    <div class="step-indicator" id="stepDots"></div>
+  </div>
+
+  <!-- Step container -->
+  <div class="card" style="padding:32px;min-height:360px" id="stepContainer"></div>
+
+  <!-- Navigation -->
+  <div style="display:flex;justify-content:space-between;margin-top:16px">
+    <button id="prevBtn" onclick="prevStep()" style="display:none;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:11px 24px;font-family:var(--font-mono);font-size:12px;letter-spacing:1px;cursor:pointer">← BACK</button>
+    <div></div>
+    <button id="nextBtn" onclick="nextStep()" style="background:var(--gold);color:#000;border:none;border-radius:8px;padding:12px 28px;font-family:var(--font-mono);font-size:12px;letter-spacing:2px;font-weight:700;cursor:pointer;text-transform:uppercase">NEXT →</button>
+  </div>
+
+  <!-- Result area -->
+  <div id="resultArea" style="display:none;margin-top:24px"></div>
+
+  <!-- Ad mid -->
+  <div style="display:flex;justify-content:center;margin:40px 0">
+    <div class="ad-slot ad-slot--rect" aria-label="Advertisement">Advertisement · 300×250</div>
+  </div>
+
+  <!-- SEO content -->
+  <article style="margin-top:24px">
+    <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:16px">How to Decide Whether to Apply for an IPO</h2>
+    <p style="color:var(--muted);line-height:1.9;margin-bottom:16px">Deciding whether to apply for an IPO is not just about GMP or subscription numbers. The right decision depends on your personal financial situation, risk tolerance, investment horizon, and the quality of the company going public. Our AI advisor asks you the right questions to give you a personalised recommendation.</p>
+    <p style="color:var(--muted);line-height:1.9;margin-bottom:16px">Key factors to consider before applying for any IPO include: the company's revenue growth and profitability, valuation compared to listed peers, promoter background and credibility, purpose of the IPO proceeds (expansion vs. promoter exit), grey market premium as a sentiment indicator, and overall market conditions at the time of listing.</p>
+    <p style="color:var(--muted);line-height:1.9">Remember that IPO investing is not guaranteed profit. Even well-subscribed IPOs with high GMP can list below the issue price if market conditions deteriorate suddenly. Never invest more than you can afford to lose.</p>
+  </article>
+
+  <div class="ad-slot ad-slot--banner" style="margin-top:40px" aria-label="Advertisement">Advertisement · 728×90</div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('site-header').innerHTML = renderNav('should-i-apply.html');
+document.getElementById('site-footer').innerHTML = renderFooter();
+
+const STEPS = [
+  {
+    id: 'ipoName',
+    label: 'Step 1 of 5',
+    title: 'Which IPO are you considering?',
+    sub: 'Enter the company name and any details you know',
+    type: 'text',
+    placeholder: 'e.g. Reliance Jio, Zepto, HDFC Ergo...',
+    extra: 'extraContext',
+    extraPlaceholder: 'Optional: issue price, GMP, sector, anything you know...',
+  },
+  {
+    id: 'riskProfile',
+    label: 'Step 2 of 5',
+    title: 'What is your risk tolerance?',
+    sub: 'Be honest — this helps tailor the recommendation',
+    type: 'options',
+    cols: 3,
+    options: [
+      { emoji: '🐢', label: 'Conservative', sub: 'Prefer safety over high returns', value: 'conservative' },
+      { emoji: '⚖️', label: 'Moderate', sub: 'Balance of risk and reward', value: 'moderate' },
+      { emoji: '🚀', label: 'Aggressive', sub: 'High risk for high returns', value: 'aggressive' },
+    ],
+  },
+  {
+    id: 'investorType',
+    label: 'Step 3 of 5',
+    title: 'What is your investing goal?',
+    sub: 'Are you investing for quick listing gains or long-term growth?',
+    type: 'options',
+    cols: 2,
+    options: [
+      { emoji: '⚡', label: 'Listing Gain', sub: 'Sell on listing day for quick profit', value: 'listing_gain' },
+      { emoji: '📈', label: 'Long-term Hold', sub: '1-3 years horizon', value: 'long_term' },
+      { emoji: '🎯', label: 'Both', sub: 'Sell some, hold some', value: 'both' },
+      { emoji: '🔍', label: 'Just Researching', sub: 'Not sure yet', value: 'researching' },
+    ],
+  },
+  {
+    id: 'experience',
+    label: 'Step 4 of 5',
+    title: 'What is your IPO investing experience?',
+    sub: 'This helps calibrate how technical our advice will be',
+    type: 'options',
+    cols: 3,
+    options: [
+      { emoji: '🌱', label: 'Beginner', sub: 'Applied for < 5 IPOs', value: 'beginner' },
+      { emoji: '💼', label: 'Intermediate', sub: '5-20 IPOs applied', value: 'intermediate' },
+      { emoji: '🏆', label: 'Experienced', sub: '20+ IPOs, know the process', value: 'experienced' },
+    ],
+  },
+  {
+    id: 'amount',
+    label: 'Step 5 of 5',
+    title: 'How much are you considering investing?',
+    sub: 'Approximate amount helps gauge opportunity cost',
+    type: 'options',
+    cols: 2,
+    options: [
+      { emoji: '💰', label: 'Min lot only', sub: '₹10,000 – ₹15,000', value: 'min_lot' },
+      { emoji: '💰💰', label: '2-5 lots', sub: '₹20,000 – ₹75,000', value: 'few_lots' },
+      { emoji: '💎', label: 'Max retail', sub: 'Up to ₹2 lakh', value: 'max_retail' },
+      { emoji: '🏦', label: 'HNI / large', sub: 'Above ₹2 lakh (HNI category)', value: 'hni' },
+    ],
+  },
+];
+
+let currentStep = 0;
+const answers = {};
+
+function renderDots() {
+  const dots = document.getElementById('stepDots');
+  dots.innerHTML = STEPS.map((_, i) => {
+    const cls = i < currentStep ? 'done' : i === currentStep ? 'active' : '';
+    return `<div class="step-dot ${cls}"></div>`;
+  }).join('');
+  document.getElementById('progressFill').style.width = `${((currentStep + 1) / STEPS.length) * 100}%`;
+}
+
+function renderStep() {
+  const step = STEPS[currentStep];
+  const container = document.getElementById('stepContainer');
+  container.className = 'card step-anim';
+  container.style.padding = '32px';
+  container.style.minHeight = '360px';
+
+  let html = `
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:12px">${step.label}</div>
+    <h2 style="font-family:var(--font-display);font-size:24px;margin-bottom:8px">${step.title}</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:28px">${step.sub}</p>
+  `;
+
+  if (step.type === 'text') {
+    html += `
+      <input id="textAnswer" class="form-input" type="text" placeholder="${step.placeholder}" value="${answers[step.id] || ''}" style="margin-bottom:16px;font-size:15px" onkeydown="if(event.key==='Enter')nextStep()" />
+      <label style="display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:8px">ADDITIONAL DETAILS (OPTIONAL)</label>
+      <textarea id="extraAnswer" class="form-textarea" placeholder="${step.extraPlaceholder}" style="min-height:90px;font-size:14px">${answers[step.extra] || ''}</textarea>
+    `;
+  } else {
+    html += `<div class="option-grid cols-${step.cols}">`;
+    step.options.forEach(opt => {
+      const sel = answers[step.id] === opt.value ? 'selected' : '';
+      html += `<button class="option-btn ${sel}" onclick="selectOption('${step.id}','${opt.value}',this)">
+        <span class="opt-emoji">${opt.emoji}</span>
+        <span class="opt-label">${opt.label}</span>
+        <span class="opt-sub">${opt.sub}</span>
+      </button>`;
+    });
+    html += `</div>`;
+  }
+
+  container.innerHTML = html;
+  renderDots();
+  document.getElementById('prevBtn').style.display = currentStep > 0 ? 'block' : 'none';
+  document.getElementById('nextBtn').textContent = currentStep === STEPS.length - 1 ? 'GET MY RECOMMENDATION →' : 'NEXT →';
+  document.getElementById('resultArea').style.display = 'none';
+}
+
+function selectOption(id, value, btn) {
+  answers[id] = value;
+  btn.closest('.option-grid').querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function nextStep() {
+  const step = STEPS[currentStep];
+  if (step.type === 'text') {
+    const val = document.getElementById('textAnswer').value.trim();
+    if (!val) { alert('Please enter the IPO name.'); return; }
+    answers[step.id] = val;
+    if (document.getElementById('extraAnswer')) answers[step.extra] = document.getElementById('extraAnswer').value.trim();
+  } else {
+    if (!answers[step.id]) { alert('Please select an option.'); return; }
+  }
+
+  if (currentStep < STEPS.length - 1) {
+    currentStep++;
+    renderStep();
+  } else {
+    getRecommendation();
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) { currentStep--; renderStep(); }
+}
+
+async function getRecommendation() {
+  document.getElementById('stepContainer').innerHTML = `
+    <div style="text-align:center;padding:60px 0">
+      <div style="width:48px;height:48px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--gold);animation:spin 0.8s linear infinite;margin:0 auto 20px"></div>
+      <div style="color:var(--muted);font-family:var(--font-mono);font-size:12px;letter-spacing:2px;margin-bottom:8px">GENERATING YOUR ADVICE...</div>
+      <div style="color:var(--muted);font-size:13px">Analysing ${answers.ipoName} against your profile</div>
+    </div>`;
+  document.getElementById('prevBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const profileMap = {
+    conservative: 'conservative investor who prioritises capital preservation',
+    moderate: 'moderate risk investor seeking balanced returns',
+    aggressive: 'aggressive investor comfortable with high risk for high potential returns',
+  };
+  const goalMap = {
+    listing_gain: 'sell on listing day for quick gains',
+    long_term: 'hold for 1-3 years for long-term growth',
+    both: 'sell a portion on listing day and hold the rest long-term',
+    researching: 'still researching and not committed to a strategy',
+  };
+
+  const prompt = `You are a friendly, expert IPO advisor for Indian retail investors. A user wants to know if they should apply for an IPO. Give a clear, personalised recommendation.
+
+IPO they are considering: "${answers.ipoName}"
+${answers.extraContext ? `Additional details they shared: ${answers.extraContext}` : ''}
+Their risk profile: ${profileMap[answers.riskProfile] || answers.riskProfile}
+Their investment goal: ${goalMap[answers.investorType] || answers.investorType}
+Their experience level: ${answers.experience}
+Investment amount category: ${answers.amount}
+
+Respond ONLY with a valid JSON object (no markdown):
+{
+  "verdict": "APPLY" | "AVOID" | "APPLY WITH CAUTION",
+  "confidence": "HIGH" | "MEDIUM" | "LOW",
+  "verdict_reason": "<1 punchy sentence summary>",
+  "for_their_profile": "<2-3 sentences specifically about why this IPO does or doesn't suit their stated risk profile and goal>",
+  "top_reasons": ["reason1", "reason2", "reason3"],
+  "watch_out_for": ["risk1", "risk2"],
+  "strategy": "<2-3 sentences on HOW to apply — e.g. apply for 1 lot to test, consider selling on listing day, hold for X horizon, etc.>",
+  "alternative": "<1 sentence suggesting an alternative if they should avoid, or a complementary action if they should apply>",
+  "final_score": <integer 1-10 where 10 = definitely apply>
+}`;
+
+  try {
+    const res = await fetch('/api/analyse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const msg = data?.error || 'API error';
+      throw new Error(msg.includes('ANTHROPIC_API_KEY') ? 'API key not configured. See setup guide.' : msg);
+    }
+    const text = (data.content || []).map(b => b.text || '').join('');
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    const r = jsonMatch ? JSON.parse(jsonMatch[0]) : null;
+    if (!r) throw new Error('parse');
+    renderAdvice(r);
+  } catch(e) {
+    document.getElementById('stepContainer').innerHTML = `<div style="color:var(--red);padding:24px">Analysis failed. Please try again.</div>`;
+    document.getElementById('nextBtn').style.display = 'block';
+    document.getElementById('nextBtn').textContent = 'RETRY →';
+  }
+}
+
+function renderAdvice(r) {
+  const vColors = { 'APPLY': 'var(--green)', 'AVOID': 'var(--red)', 'APPLY WITH CAUTION': 'var(--gold)' };
+  const vBg = { 'APPLY': '#22c55e', 'AVOID': '#ef4444', 'APPLY WITH CAUTION': '#d4a843' };
+  const vc = vColors[r.verdict] || 'var(--gold)';
+  const vb = vBg[r.verdict] || '#d4a843';
+
+  document.getElementById('stepContainer').innerHTML = `
+    <div style="text-align:center;padding:8px 0 24px">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:12px">YOUR PERSONALISED VERDICT FOR ${answers.ipoName.toUpperCase()}</div>
+      <div style="display:inline-block;background:${vb}20;border:2px solid ${vb};border-radius:12px;padding:16px 32px;margin-bottom:16px">
+        <div style="font-family:var(--font-display);font-size:36px;font-weight:900;color:${vc}">${r.verdict}</div>
+        <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-top:4px">${r.confidence} CONFIDENCE</div>
+      </div>
+      <p style="color:var(--text);font-size:16px;font-weight:600">${r.verdict_reason}</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div style="background:${vb}10;border:1px solid ${vb}30;border-radius:10px;padding:18px">
+        <div style="font-size:11px;color:${vc};font-family:var(--font-mono);letter-spacing:2px;margin-bottom:10px">FOR YOUR PROFILE</div>
+        <p style="color:var(--text);font-size:13px;line-height:1.8">${r.for_their_profile}</p>
+      </div>
+      <div style="background:var(--accent);border:1px solid var(--border);border-radius:10px;padding:18px">
+        <div style="font-size:11px;color:var(--gold);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:10px">ADVISOR SCORE</div>
+        <div style="font-family:var(--font-display);font-size:52px;font-weight:900;color:${vc};line-height:1">${r.final_score}<span style="font-size:20px;color:var(--muted)">/10</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">IPO suitability for your profile</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div style="background:var(--card);border:1px solid #22c55e33;border-radius:10px;padding:18px">
+        <div style="font-size:11px;color:var(--green);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:10px">✦ TOP REASONS</div>
+        ${(r.top_reasons || []).map(t => `<div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start"><span style="color:var(--green)">✓</span><span style="font-size:13px;color:var(--text);line-height:1.6">${t}</span></div>`).join('')}
+      </div>
+      <div style="background:var(--card);border:1px solid #ef444433;border-radius:10px;padding:18px">
+        <div style="font-size:11px;color:var(--red);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:10px">⚠ WATCH OUT FOR</div>
+        ${(r.watch_out_for || []).map(w => `<div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-start"><span style="color:var(--red)">✕</span><span style="font-size:13px;color:var(--text);line-height:1.6">${w}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div style="background:var(--gold)08;border:1px solid var(--gold-dim)33;border-radius:10px;padding:18px;margin-bottom:16px">
+      <div style="font-size:11px;color:var(--gold);font-family:var(--font-mono);letter-spacing:2px;margin-bottom:10px">💡 RECOMMENDED STRATEGY</div>
+      <p style="color:var(--text);font-size:14px;line-height:1.8">${r.strategy}</p>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:16px">
+      <span style="font-size:12px;color:var(--gold);font-family:var(--font-mono)">ALTERNATIVE: </span>
+      <span style="font-size:13px;color:var(--muted)">${r.alternative}</span>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button onclick="resetAdvisor()" style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:10px 20px;cursor:pointer;font-family:var(--font-mono);font-size:12px;letter-spacing:1px">← TRY ANOTHER IPO</button>
+      <a href="analyser.html?q=${encodeURIComponent(answers.ipoName + ' IPO')}" class="btn btn--gold" style="padding:10px 20px;font-size:12px">FULL AI ANALYSIS →</a>
+    </div>
+
+    <div style="margin-top:20px;background:var(--gold)08;border:1px solid var(--gold-dim)22;border-radius:8px;padding:12px 16px;font-size:11px;color:var(--muted);text-align:center;line-height:1.7">
+      ⚡ AI-generated advice for educational purposes only. Not SEBI-registered financial advice. Always do your own research.
+    </div>
+  `;
+}
+
+function resetAdvisor() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  currentStep = 0;
+  document.getElementById('nextBtn').style.display = 'block';
+  document.getElementById('nextBtn').textContent = 'NEXT →';
+  renderStep();
+}
+
+renderStep();
+</script>
+</body>
+</html>

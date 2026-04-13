@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — ipo4u.com | Get in Touch</title>
+  <meta name="description" content="Contact ipo4u.com for questions, feedback, partnership inquiries, or to report an issue with our AI IPO analysis tools." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ipo4u.com/contact.html" />
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container" style="padding-top:48px;padding-bottom:72px">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>›</span><span style="color:var(--gold)">Contact Us</span>
+  </nav>
+
+  <div class="page-header" style="margin-bottom:48px">
+    <div class="section__label">Get in Touch</div>
+    <h1 class="page-header__title">Contact Us</h1>
+    <p class="page-header__sub">Have a question, feedback, or partnership inquiry? We're here to help.</p>
+  </div>
+
+  <div class="grid-2" style="gap:48px;align-items:flex-start">
+    <!-- Contact Form -->
+    <div>
+      <div class="card">
+        <h2 style="font-family:var(--font-display);font-size:22px;margin-bottom:24px">Send Us a Message</h2>
+        <div id="form-success" style="display:none;background:#22c55e11;border:1px solid #22c55e33;border-radius:8px;padding:16px;color:var(--green);margin-bottom:20px;font-size:14px">
+          ✓ Thank you for your message! We'll get back to you within 2-3 business days.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="name">Your Name *</label>
+          <input class="form-input" id="name" type="text" placeholder="e.g. Rahul Sharma" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address *</label>
+          <input class="form-input" id="email" type="email" placeholder="e.g. rahul@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="subject">Subject *</label>
+          <select class="form-select form-input" id="subject">
+            <option value="">Select a topic...</option>
+            <option value="tool-feedback">Tool Feedback / Bug Report</option>
+            <option value="ipo-data">IPO Data Query / Correction</option>
+            <option value="partnership">Partnership / Advertising Inquiry</option>
+            <option value="media">Media / Press Inquiry</option>
+            <option value="general">General Question</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message *</label>
+          <textarea class="form-textarea" id="message" placeholder="Tell us how we can help you..." required></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">SEND MESSAGE →</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px;text-align:center">We typically respond within 2-3 business days.</p>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <div style="margin-bottom:32px">
+        <h2 style="font-family:var(--font-display);font-size:22px;margin-bottom:20px">Other Ways to Reach Us</h2>
+
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;gap:16px;align-items:center">
+            <div style="font-size:28px">📧</div>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:4px">EMAIL</div>
+              <a href="mailto:contact@ipo4u.com" style="color:var(--text);font-size:15px">contact@ipo4u.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;gap:16px;align-items:center">
+            <div style="font-size:28px">📱</div>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:4px">TELEGRAM CHANNEL</div>
+              <a href="https://t.me/ipo4u" target="_blank" rel="noopener noreferrer" style="color:var(--text);font-size:15px">t.me/ipo4u</a>
+              <p style="color:var(--muted);font-size:12px;margin-top:4px">Daily GMP updates & IPO alerts</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;gap:16px;align-items:center">
+            <div style="font-size:28px">🌐</div>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:4px">WEBSITE</div>
+              <a href="https://ipo4u.com" style="color:var(--text);font-size:15px">ipo4u.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:var(--gold-dim)33">
+        <h3 style="font-family:var(--font-display);font-size:18px;margin-bottom:12px;color:var(--gold)">Partnership & Advertising</h3>
+        <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:12px">Interested in advertising on ipo4u.com or partnering with us? We work with brokers, fintech companies, and financial education platforms.</p>
+        <p style="color:var(--muted);font-size:14px">📧 <a href="mailto:contact@ipo4u.com">contact@ipo4u.com</a></p>
+      </div>
+
+      <div class="card" style="margin-top:16px;background:var(--gold)08;border-color:var(--gold-dim)33">
+        <h3 style="font-family:var(--font-display);font-size:16px;margin-bottom:10px">Response Time</h3>
+        <ul style="color:var(--muted);font-size:13px;list-style:none;line-height:2">
+          <li>📌 General queries: 2-3 business days</li>
+          <li>🐛 Bug reports: 24-48 hours</li>
+          <li>🤝 Partnership enquiries: 3-5 business days</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section style="margin-top:64px" aria-labelledby="faq-contact">
+    <h2 style="font-family:var(--font-display);font-size:28px;margin-bottom:24px" id="faq-contact">Frequently Asked Contact Questions</h2>
+    <div class="faq__item">
+      <div class="faq__q">How do I report incorrect IPO data?</div>
+      <div class="faq__a">Please use the contact form above and select "IPO Data Query / Correction" as the subject. Include the IPO name, the incorrect data, and the correct information with a source link where possible. We'll review and update within 48 hours.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">Can I advertise on ipo4u.com?</div>
+      <div class="faq__a">Yes. We work with financial services companies, brokers, and fintech platforms for direct advertising partnerships. Send us an email at contact@ipo4u.com with your requirements and we'll get back to you with our media kit.</div>
+    </div>
+    <div class="faq__item">
+      <div class="faq__q">How can I request an IPO analysis that's not available?</div>
+      <div class="faq__a">Simply use our free AI IPO Analyser tool — you can analyse any IPO by entering its name. If you want us to publish a detailed manual analysis for a specific upcoming IPO, contact us via the form above.</div>
+    </div>
+  </section>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('site-header').innerHTML = renderNav('contact.html');
+  document.getElementById('site-footer').innerHTML = renderFooter();
+
+  function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) { alert('Please fill in all required fields.'); return; }
+    if (!email.includes('@')) { alert('Please enter a valid email address.'); return; }
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+    document.getElementById('subject').value = '';
+    document.getElementById('form-success').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

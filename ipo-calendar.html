@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPO Calendar 2026 India — Upcoming IPO Dates NSE BSE | ipo4u.com</title>
+  <meta name="description" content="Complete IPO calendar for 2026. Track upcoming IPO open date, close date, allotment date, and listing date for all NSE and BSE IPOs in India. Never miss an IPO." />
+  <meta name="keywords" content="IPO calendar 2026, upcoming IPOs India, IPO open date close date, NSE BSE IPO list 2026, IPO listing date, IPO allotment date" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ipo4u.com/ipo-calendar.html" />
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container--wide" style="padding-top:40px;padding-bottom:72px">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>›</span><span style="color:var(--gold)">IPO Calendar</span>
+    </nav>
+    <div class="page-header">
+      <div class="section__label">IPO Calendar</div>
+      <h1 class="page-header__title">Upcoming IPOs India 2026</h1>
+      <p class="page-header__sub">Open dates, close dates, allotment, and listing schedule for all NSE/BSE IPOs.</p>
+    </div>
+    <div class="ad-slot ad-slot--leaderboard" style="margin-top:32px" aria-label="Advertisement">Advertisement · 728×90</div>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="container" style="margin-top:32px">
+    <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap">
+      <button class="btn btn--gold" onclick="filterTable('all')" id="btn-all" style="padding:8px 18px;font-size:12px">All IPOs</button>
+      <button class="btn btn--outline" onclick="filterTable('open')" id="btn-open" style="padding:8px 18px;font-size:12px">Currently Open</button>
+      <button class="btn btn--outline" onclick="filterTable('upcoming')" id="btn-upcoming" style="padding:8px 18px;font-size:12px">Upcoming</button>
+      <button class="btn btn--outline" onclick="filterTable('listed')" id="btn-listed" style="padding:8px 18px;font-size:12px">Recently Listed</button>
+    </div>
+
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px">
+      <table class="ipo-table" aria-label="IPO Calendar 2026" id="calTable">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Sector</th>
+            <th>Issue Size</th>
+            <th>Price Band (₹)</th>
+            <th>Open Date</th>
+            <th>Close Date</th>
+            <th>Listing Date</th>
+            <th>Status</th>
+            <th>Analyse</th>
+          </tr>
+        </thead>
+        <tbody id="calBody"></tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:40px">
+      <div class="ad-slot ad-slot--rect" aria-label="Advertisement">Advertisement · 300×250</div>
+    </div>
+  </div>
+
+  <!-- How to apply guide -->
+  <div class="container" style="margin-top:56px">
+    <article>
+      <h2 style="font-family:var(--font-display);font-size:28px;margin-bottom:20px">How to Apply for an IPO in India</h2>
+      <div class="grid-3" style="margin-bottom:40px">
+        <div class="card">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:10px">STEP 01</div>
+          <h3 style="font-family:var(--font-display);font-size:17px;margin-bottom:10px">Open a Demat Account</h3>
+          <p style="color:var(--muted);font-size:13px;line-height:1.7">You need a Demat account with a SEBI-registered broker (Zerodha, Upstox, Angel One, HDFC Securities, etc.) linked to your PAN card and bank account.</p>
+        </div>
+        <div class="card">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:10px">STEP 02</div>
+          <h3 style="font-family:var(--font-display);font-size:17px;margin-bottom:10px">Apply via ASBA</h3>
+          <p style="color:var(--muted);font-size:13px;line-height:1.7">Apply through ASBA (Application Supported by Blocked Amount) via your broker's app or net banking. Your funds are blocked (not debited) until allotment.</p>
+        </div>
+        <div class="card">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:10px">STEP 03</div>
+          <h3 style="font-family:var(--font-display);font-size:17px;margin-bottom:10px">Check Allotment Status</h3>
+          <p style="color:var(--muted);font-size:13px;line-height:1.7">Check allotment on BSE, NSE, or the registrar's website using your PAN or application number. Allotment is typically 6 days after the IPO closes.</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="ad-slot ad-slot--banner" style="margin:40px 0" aria-label="Advertisement">Advertisement · 728×90</div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('site-header').innerHTML = renderNav('ipo-calendar.html');
+document.getElementById('site-footer').innerHTML = renderFooter();
+
+const ipos = [
+  { company: 'HDFC Ergo General Insurance', sector: 'Insurance', size: '₹3,000 Cr', price: '₹370-380', open: 'Apr 08, 2026', close: 'Apr 10, 2026', listing: 'Apr 16, 2026', status: 'open' },
+  { company: 'Sample Mainboard IPO', sector: 'Manufacturing', size: '₹800 Cr', price: '₹110-120', open: 'Apr 14, 2026', close: 'Apr 16, 2026', listing: 'Apr 22, 2026', status: 'upcoming' },
+  { company: 'Sample SME IPO 1', sector: 'Technology', size: '₹45 Cr', price: '₹140-150', open: 'Apr 15, 2026', close: 'Apr 17, 2026', listing: 'Apr 23, 2026', status: 'upcoming' },
+  { company: 'Sample Fintech IPO', sector: 'Fintech', size: '₹2,200 Cr', price: 'TBA', open: 'May 2026', close: 'May 2026', listing: 'Jun 2026', status: 'upcoming' },
+  { company: 'Reliance Jio Platforms', sector: 'Telecom', size: '₹80,000 Cr', price: 'TBA', open: '2026 (Expected)', close: 'TBA', listing: 'TBA', status: 'upcoming' },
+  { company: 'Zepto', sector: 'Quick Commerce', size: '₹4,500 Cr', price: 'TBA', open: '2026 (Expected)', close: 'TBA', listing: 'TBA', status: 'upcoming' },
+  { company: 'Sample Listed IPO', sector: 'Consumer', size: '₹600 Cr', price: '₹280-295', open: 'Mar 25, 2026', close: 'Mar 27, 2026', listing: 'Apr 02, 2026', status: 'listed' },
+];
+
+const statusMap = {
+  open: ['Currently Open', 'tag--green'],
+  upcoming: ['Upcoming', 'tag--gold'],
+  listed: ['Listed', 'tag--blue'],
+};
+
+let currentFilter = 'all';
+
+function renderRows(filter) {
+  const tbody = document.getElementById('calBody');
+  tbody.innerHTML = '';
+  ipos.filter(d => filter === 'all' || d.status === filter).forEach(d => {
+    const [sLabel, sClass] = statusMap[d.status];
+    tbody.innerHTML += `<tr data-status="${d.status}">
+      <td><strong>${d.company}</strong></td>
+      <td>${d.sector}</td>
+      <td style="font-family:var(--font-mono)">${d.size}</td>
+      <td style="font-family:var(--font-mono)">${d.price}</td>
+      <td style="font-family:var(--font-mono);font-size:13px">${d.open}</td>
+      <td style="font-family:var(--font-mono);font-size:13px">${d.close}</td>
+      <td style="font-family:var(--font-mono);font-size:13px">${d.listing}</td>
+      <td><span class="tag ${sClass}">${sLabel}</span></td>
+      <td><a href="analyser.html?q=${encodeURIComponent(d.company + ' IPO')}" class="tag tag--muted">AI →</a></td>
+    </tr>`;
+  });
+}
+
+function filterTable(f) {
+  currentFilter = f;
+  renderRows(f);
+  ['all','open','upcoming','listed'].forEach(k => {
+    document.getElementById('btn-'+k).className = k === f ? 'btn btn--gold' : 'btn btn--outline';
+    document.getElementById('btn-'+k).style.padding = '8px 18px';
+    document.getElementById('btn-'+k).style.fontSize = '12px';
+  });
+}
+
+renderRows('all');
+</script>
+</body>
+</html>
